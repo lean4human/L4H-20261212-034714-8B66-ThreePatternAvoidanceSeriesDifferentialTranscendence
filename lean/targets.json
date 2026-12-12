@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034714-8B66-ThreePatternAvoidanceSeriesDifferentialTranscendence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n$ be the number of permutations of length $n$ that avoid all three classical patterns $4231$, $4123$, and $4312$. Let $F(x)=\\sum_{n\\ge 0}a_nx^n$ be their ordinary generating series, with $a_0=1$.\n\nIs $F(x)$ differentially transcendental over $\\mathbb{Q}(x)$? Equivalently, does\n$$\nP\\bigl(x,F^{(0)}(x),F^{(1)}(x),\\ldots,F^{(r)}(x)\\bigr)\\ne 0\n$$\nhold in $\\mathbb{Q}[[x]]$ for every integer $r\\ge 0$ and every nonzero $P\\in\\mathbb{Q}[X,Y_0,\\ldots,Y_r]$?",
+          "title": "Albert and coauthors’ conjecture on differential transcendence for three-pattern avoidance",
+          "value": "An affirmative answer would give a permutation class with just three forbidden patterns of length four whose ordinary generating function is also non-D-finite."
+        },
+        "zh": {
+          "statement": "令 $a_n$ 为长度为 $n$ 且同时规避经典模式 $4231$、$4123$ 和 $4312$ 的排列数。令 $F(x)=\\sum_{n\\ge 0}a_nx^n$ 为其普通生成级数，其中 $a_0=1$。\n\n$F(x)$ 在 $\\mathbb{Q}(x)$ 上是否微分超越？等价地，对每个整数 $r\\ge 0$ 及每个非零多项式 $P\\in\\mathbb{Q}[X,Y_0,\\ldots,Y_r]$，在 $\\mathbb{Q}[[x]]$ 中是否都有\n$$\nP\\bigl(x,F^{(0)}(x),F^{(1)}(x),\\ldots,F^{(r)}(x)\\bigr)\\ne 0\\,?\n$$",
+          "title": "Albert 等人关于指定三模式规避生成函数微分超越性的猜想",
+          "value": "若猜想成立，就得到一个只禁三个四阶模式且普通生成函数非微分有限的排列类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael H. Albert",
+          "Cheyne Homberger",
+          "Jay Pantone",
+          "Nathaniel Shar",
+          "Vincent Vatter"
+        ],
+        "locator": "Conjecture Five dot Three in Generating permutations with restricted containers. Vatter restates it as Conjecture Five dot Eight on page 26 of the second arXiv version of his survey.",
+        "path": "README.md",
+        "prior_credit": "Albert, Homberger, Pantone, Shar, and Vatter posed the conjecture and computed five thousand terms of the counting sequence, as reported by Vatter. Bostan, Elvey Price, Guttmann, and Maillard obtained the Hankel determinant result cited by Vatter on page 27.",
+        "revision": "830ae43a7a2cc4a08ffdff99f9e64de3981a3989",
+        "sha256": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4"
+      },
+      "state": "preparing",
+      "target_digest": "edcee5fcc7f04cae41d69d2c075db89b6031b28dd34e6edf4a2b9f1849f6be21"
+    }
+  }
 }
