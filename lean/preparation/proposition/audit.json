@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths below four admit no strictly monotone position witness from four indices. For equal indices the two strict comparisons are both false, as the classical definition requires.",
+      "clause": "classical-containment",
+      "conclusion": "A permutation contains the pattern precisely when the position witness meets both conditions. Avoidance in the next definition is the negation of that existence.",
+      "definitions": "Strict monotonicity on the four-element index set encodes the strict order of the positions. The two comparisons express order isomorphism of the chosen subsequence and the pattern.",
+      "dependencies": "The definition uses finite sets, finite permutations and the order on positions and values. It agrees with Vatter’s order-isomorphic subsequence definition under Basic definitions.",
+      "hypotheses": "The four positions lie in the finite set of the permutation’s positions. Shifting the index convention from one-based to zero-based preserves every comparison.",
+      "nonvacuity": "At length four the position map can be the identity, and the permutation with the pattern’s relative order then supplies a witness.",
+      "quantifiers": "For each length, permutation and supplied length-four pattern, containment existentially chooses four positions. The relative-order equivalence is checked for every ordered pair of their indices.",
+      "scope_and_credit": "This clause expresses the classical containment convention used by the five proposing authors and restated in Vatter’s survey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty permutation is unique and its containment predicates are false. At lengths one through three every permutation is counted.",
+      "clause": "three-pattern-count",
+      "conclusion": "The resulting natural number is the coefficient count at that length for the permutation class named in the original conjecture.",
+      "definitions": "The cardinality is that of the subtype of permutations satisfying all three negated containment predicates. The three arrays reproduce the three source patterns digit for digit.",
+      "dependencies": "This count uses the containment predicate just audited and the cardinality of a subtype of permutations on a finite set.",
+      "hypotheses": "A counted permutation must avoid the pattern four-two-three-one, the pattern four-one-two-three, and the pattern four-three-one-two simultaneously.",
+      "nonvacuity": "At length four each of the three distinct patterns excludes its own permutation and the identity permutation remains in the class.",
+      "quantifiers": "The count is defined for every nonnegative length. At a fixed length, each permutation contributes exactly once if each of the three avoidance conditions holds.",
+      "scope_and_credit": "Vatter’s page twenty-six names this exact avoidance class and identifies its sequence as A257562. The preceding reported coefficient computation belongs to the five proposing authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero coefficient comes from the unique empty permutation. The empty product at zero derivative order contributes a factor of one in every degree.",
+      "clause": "ordinary-series",
+      "conclusion": "The degree zero coefficient is one and the coefficient at every degree is the corresponding unweighted count, as required for an ordinary generating series.",
+      "definitions": "At derivative order zero the shift of the count is zero and the product is empty. The power series constructor therefore assigns the rational image of the original count at each degree.",
+      "dependencies": "The ordinary series uses the audited counting function and the rational formal power series constructor. The coefficient formula is independent of the series’ analytic convergence.",
+      "hypotheses": "The series uses the count of the exact three-pattern class and regards those natural counts as rational coefficients.",
+      "nonvacuity": "The constant term is one, so this construction gives a nonzero series with the full class enumeration as its coefficients.",
+      "quantifiers": "The coefficients run through every natural degree beginning at zero. The original series occurs in the Lean expression at derivative order zero.",
+      "scope_and_credit": "This is the ordinary counting series of Albert and coauthors’ class as restated by Vatter. The empty-permutation convention gives the usual normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero gives the original series through the empty product. At degree zero the coefficient for positive order is the order factorial times the count at that order.",
+      "clause": "formal-derivatives",
+      "conclusion": "The product is the repeated formal differentiation factor for that shifted monomial. All derivative substitutions therefore agree with the associated derivatives of the ordinary series.",
+      "definitions": "At each degree the shifted count is multiplied by the product of consecutive positive integers from one above that degree up to the degree plus the derivative order.",
+      "dependencies": "The construction uses finite products and the power series constructor. There is no analytic convergence hypothesis in the formal derivative definition.",
+      "hypotheses": "Differentiation is formal over the rational numbers. The count of the same fixed class is used at every shifted index.",
+      "nonvacuity": "The first derivative’s constant coefficient is the length-one count, which is one. The coefficient formula specifies all higher degrees as well.",
+      "quantifiers": "The coefficient formula applies to every nonnegative derivative order and degree. The polynomial substitutions include all derivative orders through the given finite bound.",
+      "scope_and_credit": "These are derivatives of the single generating series in the conjecture of Albert and coauthors. The frozen manuscript states the formal convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-order case still has the independent variable and the original generating series as its two inputs. A polynomial can omit any variable or derivative.",
+      "clause": "differential-transcendence",
+      "conclusion": "The evaluated formal power series is required to be nonzero. Clearing denominators preserves a nonzero relation from the rational function field inside the formal Laurent series field, and the resulting polynomial evaluation lies in the formal power series ring.",
+      "definitions": "The empty option index is the independent variable and the occupied indices give successive derivatives beginning at zero. The coefficient map embeds the rationals as constant series.",
+      "dependencies": "The equivalence with differential transcendence uses the injective embedding of the rational function field in the formal Laurent series field. The Lean statement evaluates the cleared polynomial over rational formal power series.",
+      "hypotheses": "The tested polynomial is nonzero as a polynomial in independent variables before evaluation. Its coefficients are rational and its derivative variables range through the chosen order.",
+      "nonvacuity": "The constant polynomial one supplies an admissible input at every order. A polynomial relation at any order would violate the asserted universal nonvanishing.",
+      "quantifiers": "The outer quantifier covers every natural derivative order and every rational multivariable polynomial at that order. The implication selects exactly the nonzero polynomials.",
+      "scope_and_credit": "This is the affirmative direction of Albert, Homberger, Pantone, Shar, and Vatter’s Conjecture Five dot Three, as explicitly attributed and restated by Vatter’s Conjecture Five dot Eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c339bd87c2d58be7664ec03283f15e751d8abcb50389ecf2b39563e2eb49ac7",
+  "repository": "lean4human/L4H-20261212-034714-8B66-ThreePatternAvoidanceSeriesDifferentialTranscendence",
+  "reviewer_operation": "site-review-m2cC_Xv4oIbzLk0nCDCyr6XpI2Sk4l0ylrGUpQ9raf0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source asks the full Conjecture Five dot Three as explicitly restated and attributed in Conjecture Five dot Eight of Vatter’s second arXiv version. The clauses account for the classical containment definition, the counts for the precise three forbidden patterns, the ordinary series with the empty permutation, its formal derivatives, and nonvanishing for all orders and nonzero polynomials. Clearing denominators over the rational function field gives the same differential transcendence assertion. The surrounding computations and related results supply context for the conjecture.",
+  "source_digest": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4",
+  "target_id": "proposition"
+}
