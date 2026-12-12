@@ -24,6 +24,30 @@
           "value": "若猜想成立，就得到一个只禁三个四阶模式且普通生成函数非微分有限的排列类。"
         }
       },
+      "review": {
+        "boundary_cases": "At length zero there is a unique empty permutation. At every length below four, pattern containment is impossible. The zero-order derivative is the original series and the polynomial quantifier already includes order zero.",
+        "correspondence": {
+          "conclusion": "Every such polynomial specializes to a nonzero rational formal power series on the independent variable and the corresponding formal derivatives of the fixed counting series.",
+          "correspondence": "The option index reserves its empty case for the independent variable and its occupied cases for derivative orders zero through the bound. Clearing a common denominator turns a rational-function relation into a nonzero polynomial relation, and the polynomial ring injects into the rational function field.",
+          "definitions": "Containment is the existence of a strictly increasing choice of four positions with the same relative order as the given pattern. The coefficient at each length counts the permutations that avoid all three specified patterns. Formal derivative coefficients multiply the shifted counts by the consecutive differentiation factors.",
+          "hypotheses": "The class has exactly the three specified classical forbidden patterns. The differential order is any nonnegative integer and the testing polynomial is any nonzero rational polynomial in the independent variable and the derivative variables through that order.",
+          "reviewer": "site-review-m2cC_Xv4oIbzLk0nCDCyr6XpI2Sk4l0ylrGUpQ9raf0",
+          "scope": "The target covers the complete conjecture for the listed three-pattern class. The surrounding results about a two-pattern superclass, the Stieltjes moment property, and finite initial coefficient computations concern other statements.",
+          "source_statement": "Vincent Vatter’s second arXiv version, page twenty-six, Conjecture Five dot Eight, explicitly restates Conjecture Five dot Three of Albert, Homberger, Pantone, Shar, and Vatter. The ordinary series of the listed three-pattern avoidance class is asserted to be differentially transcendental."
+        },
+        "dependencies": "The target imports Mathlib. It uses finite permutations, the cardinality of a subtype, rational formal power series, finite products, and multivariate polynomial evaluation. The manuscript gives the conventions independently of computation.",
+        "domains": "Length, derivative order, and coefficient index range over the natural numbers. A length is represented by the finite set of its positions, and coefficients are taken in the rational numbers. Polynomial evaluation takes values in the rational formal power series ring.",
+        "evidence": {
+          "audit_sha256": "7360c214b300e38444d744bbc6ffed94fd523499f18db83ef46f3a399c9fe433",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c339bd87c2d58be7664ec03283f15e751d8abcb50389ecf2b39563e2eb49ac7"
+        },
+        "nonvacuity": "Admissible polynomials exist at every order because the constant polynomial one is nonzero. The empty permutation supplies the constant term, and the full quantifier also tests all nonconstant polynomials.",
+        "preparer": "site-publication-830ae43a7a2cc4a08ffdff99f9e64de3981a3989",
+        "reviewer": "site-review-m2cC_Xv4oIbzLk0nCDCyr6XpI2Sk4l0ylrGUpQ9raf0",
+        "source_sha256": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4",
+        "target_digest": "edcee5fcc7f04cae41d69d2c075db89b6031b28dd34e6edf4a2b9f1849f6be21"
+      },
       "source": {
         "authors": [
           "Michael H. Albert",
@@ -38,7 +62,7 @@
         "revision": "830ae43a7a2cc4a08ffdff99f9e64de3981a3989",
         "sha256": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "edcee5fcc7f04cae41d69d2c075db89b6031b28dd34e6edf4a2b9f1849f6be21"
     }
   }
