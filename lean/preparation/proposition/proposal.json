@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation $\\pi$ contains a pattern $p=p_1p_2p_3p_4$ if there are indices $1\\le i_1<i_2<i_3<i_4\\le n$ such that $\\pi(i_s)<\\pi(i_t)$ if and only if $p_s<p_t$ for all $s,t\\in\\{1,2,3,4\\}$. It avoids $p$ if there are no such indices.",
+      "id": "classical-containment",
+      "lean_fragment": "  let contains (n : ℕ) (π : Equiv.Perm (Fin n)) (pattern : Fin 4 → ℕ) : Prop :=\n    ∃ positions : Fin 4 → Fin n, StrictMono positions ∧\n      ∀ a b : Fin 4, π (positions a) < π (positions b) ↔ pattern a < pattern b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_n$ be the number of permutations of length $n$ that avoid all three classical patterns $4231$, $4123$, and $4312$.",
+      "id": "three-pattern-count",
+      "lean_fragment": "  let count (n : ℕ) : ℕ :=\n    Nat.card {π : Equiv.Perm (Fin n) //\n      ¬ contains n π ![4, 2, 3, 1] ∧\n      ¬ contains n π ![4, 1, 2, 3] ∧\n      ¬ contains n π ![4, 3, 1, 2]}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(x)=\\sum_{n\\ge 0}a_nx^n$ be their ordinary generating series, with $a_0=1$.",
+      "id": "ordinary-series",
+      "lean_fragment": "  let derivative (k : ℕ) : PowerSeries ℚ :=\n    PowerSeries.mk fun n =>\n      (count (n + k) : ℚ) * (∏ j ∈ Finset.range k, ((n + j + 1 : ℕ) : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The derivatives $F^{(j)}$ are formal derivatives, with $F^{(0)}=F$.",
+      "id": "formal-derivatives",
+      "lean_fragment": "  let derivative (k : ℕ) : PowerSeries ℚ :=\n    PowerSeries.mk fun n =>\n      (count (n + k) : ℚ) * (∏ j ∈ Finset.range k, ((n + j + 1 : ℕ) : ℚ))\n  ∀ (r : ℕ) (P : MvPolynomial (Option (Fin (r + 1))) ℚ), P ≠ 0 →\n    let values : Option (Fin (r + 1)) → PowerSeries ℚ :=\n      fun index =>\n        match index with\n        | none => PowerSeries.X\n        | some j => derivative j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $F(x)$ differentially transcendental over $\\mathbb{Q}(x)$? Equivalently, does\n$$\nP\\bigl(x,F^{(0)}(x),F^{(1)}(x),\\ldots,F^{(r)}(x)\\bigr)\\ne 0\n$$\nhold in $\\mathbb{Q}[[x]]$ for every integer $r\\ge 0$ and every nonzero $P\\in\\mathbb{Q}[X,Y_0,\\ldots,Y_r]$?",
+      "id": "differential-transcendence",
+      "lean_fragment": "  ∀ (r : ℕ) (P : MvPolynomial (Option (Fin (r + 1))) ℚ), P ≠ 0 →\n    let values : Option (Fin (r + 1)) → PowerSeries ℚ :=\n      fun index =>\n        match index with\n        | none => PowerSeries.X\n        | some j => derivative j.val\n    MvPolynomial.eval₂ (PowerSeries.C : ℚ →+* PowerSeries ℚ) values P ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-830ae43a7a2cc4a08ffdff99f9e64de3981a3989",
+  "reading": {
+    "en": {
+      "contribution": "The registered conjecture concerns the ordinary generating series of permutations avoiding all three patterns simultaneously. Its assertion is that every nonzero polynomial differential relation over the rational function field fails at every finite order.",
+      "credit": "Michael H. Albert, Cheyne Homberger, Jay Pantone, Nathaniel Shar, and Vincent Vatter posed the original conjecture and computed five thousand counting terms, as reported in Vatter’s second preprint version. A. Bostan, A. Elvey Price, A. J. Guttmann, and J.-M. Maillard established the obstruction to the Stieltjes moment property cited in that version.",
+      "motivation": "This class is specified by only three forbidden patterns of length four. Differential transcendence of its ordinary counting series would also rule out any nontrivial linear differential equation with polynomial coefficients, giving a short basis for a counterexample to the Noonan and Zeilberger conjecture.",
+      "statement": "Let $a_n$ be the number of permutations of length $n$ that avoid all three classical patterns $4231$, $4123$, and $4312$. Let $F(x)=\\sum_{n\\ge 0}a_nx^n$ be their ordinary generating series, with $a_0=1$.\n\nIs $F(x)$ differentially transcendental over $\\mathbb{Q}(x)$? Equivalently, does\n$$\nP\\bigl(x,F^{(0)}(x),F^{(1)}(x),\\ldots,F^{(r)}(x)\\bigr)\\ne 0\n$$\nhold in $\\mathbb{Q}[[x]]$ for every integer $r\\ge 0$ and every nonzero $P\\in\\mathbb{Q}[X,Y_0,\\ldots,Y_r]$?",
+      "title": "Albert and coauthors’ conjecture on differential transcendence for three-pattern avoidance"
+    },
+    "zh": {
+      "contribution": "登记的猜想研究同时规避三个指定经典模式的排列的普通生成级数，断言在有理函数域上，每个有限阶的非零多项式微分关系都不能成立。",
+      "credit": "Michael H. Albert、Cheyne Homberger、Jay Pantone、Nathaniel Shar 和 Vincent Vatter 提出了原猜想。Vatter 的第二版预印本记载五位作者计算了五千项。该版本还引用 A. Bostan、A. Elvey Price、A. J. Guttmann 和 J.-M. Maillard 关于该序列不具备 Stieltjes 矩性质的结果。",
+      "motivation": "这个排列类的禁模式基只由三个长度为四的模式组成。如果它的普通计数生成级数微分超越，就不存在它所满足的非平凡多项式系数线性微分方程，从而给出 Noonan 和 Zeilberger 猜想的一个短基反例。",
+      "statement": "令 $a_n$ 为长度为 $n$ 且同时规避经典模式 $4231$、$4123$ 和 $4312$ 的排列数。令 $F(x)=\\sum_{n\\ge 0}a_nx^n$ 为其普通生成级数，其中 $a_0=1$。\n\n$F(x)$ 在 $\\mathbb{Q}(x)$ 上是否微分超越？等价地，对每个整数 $r\\ge 0$ 及每个非零多项式 $P\\in\\mathbb{Q}[X,Y_0,\\ldots,Y_r]$，在 $\\mathbb{Q}[[x]]$ 中是否都有\n$$\nP\\bigl(x,F^{(0)}(x),F^{(1)}(x),\\ldots,F^{(r)}(x)\\bigr)\\ne 0\\,?\n$$",
+      "title": "Albert 等人关于指定三模式规避生成函数微分超越性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034714-8B66-ThreePatternAvoidanceSeriesDifferentialTranscendence",
+  "review_scope": {
+    "boundary_cases": "At length zero there is a unique empty permutation. At every length below four, pattern containment is impossible. The zero-order derivative is the original series and the polynomial quantifier already includes order zero.",
+    "correspondence": {
+      "conclusion": "Every such polynomial specializes to a nonzero rational formal power series on the independent variable and the corresponding formal derivatives of the fixed counting series.",
+      "correspondence": "The option index reserves its empty case for the independent variable and its occupied cases for derivative orders zero through the bound. Clearing a common denominator turns a rational-function relation into a nonzero polynomial relation, and the polynomial ring injects into the rational function field.",
+      "definitions": "Containment is the existence of a strictly increasing choice of four positions with the same relative order as the given pattern. The coefficient at each length counts the permutations that avoid all three specified patterns. Formal derivative coefficients multiply the shifted counts by the consecutive differentiation factors.",
+      "hypotheses": "The class has exactly the three specified classical forbidden patterns. The differential order is any nonnegative integer and the testing polynomial is any nonzero rational polynomial in the independent variable and the derivative variables through that order.",
+      "reviewer": "site-review-m2cC_Xv4oIbzLk0nCDCyr6XpI2Sk4l0ylrGUpQ9raf0",
+      "scope": "The target covers the complete conjecture for the listed three-pattern class. The surrounding results about a two-pattern superclass, the Stieltjes moment property, and finite initial coefficient computations concern other statements.",
+      "source_statement": "Vincent Vatter’s second arXiv version, page twenty-six, Conjecture Five dot Eight, explicitly restates Conjecture Five dot Three of Albert, Homberger, Pantone, Shar, and Vatter. The ordinary series of the listed three-pattern avoidance class is asserted to be differentially transcendental."
+    },
+    "dependencies": "The target imports Mathlib. It uses finite permutations, the cardinality of a subtype, rational formal power series, finite products, and multivariate polynomial evaluation. The manuscript gives the conventions independently of computation.",
+    "domains": "Length, derivative order, and coefficient index range over the natural numbers. A length is represented by the finite set of its positions, and coefficients are taken in the rational numbers. Polynomial evaluation takes values in the rational formal power series ring.",
+    "nonvacuity": "Admissible polynomials exist at every order because the constant polynomial one is nonzero. The empty permutation supplies the constant term, and the full quantifier also tests all nonconstant polynomials.",
+    "preparer": "site-publication-830ae43a7a2cc4a08ffdff99f9e64de3981a3989",
+    "reviewer": "site-review-m2cC_Xv4oIbzLk0nCDCyr6XpI2Sk4l0ylrGUpQ9raf0",
+    "source_sha256": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4",
+    "target_digest": "edcee5fcc7f04cae41d69d2c075db89b6031b28dd34e6edf4a2b9f1849f6be21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael H. Albert",
+      "Cheyne Homberger",
+      "Jay Pantone",
+      "Nathaniel Shar",
+      "Vincent Vatter"
+    ],
+    "locator": "Conjecture Five dot Three in Generating permutations with restricted containers. Vatter restates it as Conjecture Five dot Eight on page 26 of the second arXiv version of his survey.",
+    "path": "README.md",
+    "prior_credit": "Albert, Homberger, Pantone, Shar, and Vatter posed the conjecture and computed five thousand terms of the counting sequence, as reported by Vatter. Bostan, Elvey Price, Guttmann, and Maillard obtained the Hankel determinant result cited by Vatter on page 27.",
+    "revision": "830ae43a7a2cc4a08ffdff99f9e64de3981a3989",
+    "sha256": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4"
+  },
+  "source_digest": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4",
+  "sources": {
+    "README.md": {
+      "sha256": "131961e266817f8d4e37059ac234dca80c953307b5790c4e343f1b13cd8dddf4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The ordinary series of the three-pattern avoidance class is differentially\ntranscendental over the rational function field. -/\ndef wishpool_target_prop : Prop :=\n  let contains (n : ℕ) (π : Equiv.Perm (Fin n)) (pattern : Fin 4 → ℕ) : Prop :=\n    ∃ positions : Fin 4 → Fin n, StrictMono positions ∧\n      ∀ a b : Fin 4, π (positions a) < π (positions b) ↔ pattern a < pattern b\n  let count (n : ℕ) : ℕ :=\n    Nat.card {π : Equiv.Perm (Fin n) //\n      ¬ contains n π ![4, 2, 3, 1] ∧\n      ¬ contains n π ![4, 1, 2, 3] ∧\n      ¬ contains n π ![4, 3, 1, 2]}\n  let derivative (k : ℕ) : PowerSeries ℚ :=\n    PowerSeries.mk fun n =>\n      (count (n + k) : ℚ) * (∏ j ∈ Finset.range k, ((n + j + 1 : ℕ) : ℚ))\n  ∀ (r : ℕ) (P : MvPolynomial (Option (Fin (r + 1))) ℚ), P ≠ 0 →\n    let values : Option (Fin (r + 1)) → PowerSeries ℚ :=\n      fun index =>\n        match index with\n        | none => PowerSeries.X\n        | some j => derivative j.val\n    MvPolynomial.eval₂ (PowerSeries.C : ℚ →+* PowerSeries ℚ) values P ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "edcee5fcc7f04cae41d69d2c075db89b6031b28dd34e6edf4a2b9f1849f6be21"
+  },
+  "target_id": "proposition"
+}
